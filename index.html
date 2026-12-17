@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monica Nails & Spa</title>
+<meta name="claude:search" content="Website for Monica Nails & Spa, a nail salon. Shows a home page with a nail polish shade picker, a services and price list for manicures, pedicures and spa extras, a booking request form, and hours. Looks soft and modern in blush and mulberry. Also known as a nail salon landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf4f7; --surface:#ffffff; --ink:#2a1a24; --muted:#6e5a66; --line:#ead8e0;
+  --accent:#8e2c5c; --on-accent:#ffffff;
+  --display:'Gloock',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1c1118;--surface:#291a23;--ink:#f7e9f0;--muted:#c4a9b8;--line:#432b38;}
+}
+:root[data-theme="dark"]{--bg:#1c1118;--surface:#291a23;--ink:#f7e9f0;--muted:#c4a9b8;--line:#432b38;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:400 22px var(--display);letter-spacing:.01em}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-weight:500;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{padding:48px 0 64px;display:grid;gap:36px}
+.hero h1{font:400 clamp(44px,9vw,92px)/1 var(--display);margin:0;letter-spacing:-.01em;max-width:11ch}
+.hero p{max-width:46ch;color:var(--muted);margin:0}
+.shades{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.shade{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bottle{width:44px;height:64px;border-radius:10px 10px 14px 14px;background:var(--c);position:relative;border:2px solid transparent;transition:transform .2s}
+.bottle::before{content:"";position:absolute;left:12px;right:12px;top:-14px;height:16px;border-radius:4px 4px 0 0;background:var(--ink)}
+.shade:hover .bottle{transform:translateY(-4px)}
+.shade[aria-pressed="true"] .bottle{border-color:var(--ink);transform:translateY(-8px)}
+.shade[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.shade:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:8px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:14px 28px;font:600 16px var(--body);cursor:pointer;text-decoration:none;transition:background .3s}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(30px,5vw,44px)/1.1 var(--display);margin:0 0 28px}
+.menu{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.menu h3{font:600 18px var(--body);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--accent);display:inline-block;transition:border-color .3s}
+.item{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:500}.item small{display:block;color:var(--muted);font-size:14px}
+.item span{font-weight:600;white-space:nowrap}
+.book{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:0 0 10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ffb4ab}}
+:root[data-theme="dark"] .err{color:#ffb4ab}
+#done[hidden]{display:none}
+#done h3{font:400 26px var(--display);margin:0 0 8px}
+.hours{list-style:none;padding:0;margin:0}.hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+a.link{color:var(--ink);font-weight:600}
+@media (max-width:520px){nav a{margin-left:12px}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo">Monica Nails &amp; Spa</div>
+  <nav><a href="#services">Services</a><a href="#book">Book</a><a href="#visit">Visit</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Nails done with care.</h1>
+  <p>Manicures, pedicures and spa treatments in a calm, clean space. Pick a shade below to see how it looks, then book your visit.</p>
+  <div class="shades" role="group" aria-label="Pick a polish shade">
+    <button class="shade" style="--c:#8e2c5c" data-a="#8e2c5c" aria-pressed="true"><span class="bottle"></span>Mulberry</button>
+    <button class="shade" style="--c:#c2415d" data-a="#c2415d" aria-pressed="false"><span class="bottle"></span>Rosewood</button>
+    <button class="shade" style="--c:#2f6f62" data-a="#2f6f62" aria-pressed="false"><span class="bottle"></span>Jade</button>
+    <button class="shade" style="--c:#5b4b9a" data-a="#5b4b9a" aria-pressed="false"><span class="bottle"></span>Violet</button>
+    <button class="shade" style="--c:#b5532a" data-a="#b5532a" aria-pressed="false"><span class="bottle"></span>Copper</button>
+  </div>
+  <div><a class="btn" href="#book">Book an appointment</a></div>
+</div>
+
+<section id="services">
+  <h2>Services and prices</h2>
+  <div class="menu">
+    <div>
+      <h3>Manicures</h3>
+      <div class="item"><div><b>Classic manicure</b><small>Shape, cuticle care, polish</small></div><span>$30</span></div>
+      <div class="item"><div><b>Gel manicure</b><small>Long-wear gel color</small></div><span>$45</span></div>
+      <div class="item"><div><b>Dip powder</b><small>Strong and lightweight</small></div><span>$55</span></div>
+      <div class="item"><div><b>Full set with extensions</b><small>Acrylic or gel</small></div><span>$65</span></div>
+    </div>
+    <div>
+      <h3>Pedicures</h3>
+      <div class="item"><div><b>Classic pedicure</b><small>Soak, scrub, polish</small></div><span>$40</span></div>
+      <div class="item"><div><b>Gel pedicure</b><small>Includes callus care</small></div><span>$55</span></div>
+      <div class="item"><div><b>Spa pedicure</b><small>Mask, hot towels, massage</small></div><span>$70</span></div>
+    </div>
+    <div>
+      <h3>Extras</h3>
+      <div class="item"><div><b>Nail art</b><small>Per nail, simple designs</small></div><span>from $5</span></div>
+      <div class="item"><div><b>Paraffin treatment</b><small>For hands or feet</small></div><span>$15</span></div>
+      <div class="item"><div><b>Gel removal</b><small>Soak-off and nail care</small></div><span>$10</span></div>
+      <div class="item"><div><b>Hand &amp; arm massage</b><small>10 minutes</small></div><span>$12</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <h2>Book your visit</h2>
+  <div class="book">
+    <div class="card">
+      <div id="formbox">
+        <label>Your name<input id="name" autocomplete="name"></label>
+        <label>Phone number<input id="phone" type="tel" autocomplete="tel"></label>
+        <label>Service
+          <select id="service">
+            <option>Classic manicure</option><option>Gel manicure</option><option>Dip powder</option>
+            <option>Full set with extensions</option><option>Classic pedicure</option><option>Gel pedicure</option>
+            <option>Spa pedicure</option><option>Mani + pedi combo</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Date<input id="date" type="date"></label>
+          <label>Time
+            <select id="time"><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select>
+          </label>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" id="send" type="button">Request appointment</button>
+      </div>
+      <div id="done" hidden>
+        <h3>Request ready</h3>
+        <p id="summary"></p>
+        <p>Call or text us to confirm your time. We’ll hold your slot once we reply.</p>
+        <a class="btn" href="tel:5550100123">Call (555) 010-0123</a>
+      </div>
+    </div>
+    <div>
+      <p>Walk-ins are welcome when we have space, but booking keeps your time reserved. Please arrive 5 minutes early, and let us know if you need to reschedule.</p>
+      <p>Coming with a friend or a group? Call us and we’ll seat you together.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Hours and location</h2>
+  <div class="book">
+    <ul class="hours">
+      <li><span>Monday to Friday</span><span>10 AM – 7 PM</span></li>
+      <li><span>Saturday</span><span>9 AM – 6 PM</span></li>
+      <li><span>Sunday</span><span>11 AM – 5 PM</span></li>
+    </ul>
+    <div>
+      <p>123 Main Street<br>Your City, State 00000</p>
+      <p><a class="link" href="tel:5550100123">(555) 010-0123</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© Monica Nails &amp; Spa. All rights reserved.</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var shades=document.querySelectorAll('.shade');
+  shades.forEach(function(b){
+    b.addEventListener('click',function(){
+      shades.forEach(function(s){s.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      root.style.setProperty('--accent',b.getAttribute('data-a'));
+    });
+  });
+  var d=document.getElementById('date');
+  var t=new Date();
+  d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  document.getElementById('send').addEventListener('click',function(){
+    var n=document.getElementById('name').value.trim();
+    var p=document.getElementById('phone').value.trim();
+    var e=document.getElementById('err');
+    if(!n||!p||!d.value){e.textContent='Add your name, phone number and a date to continue.';return;}
+    e.textContent='';
+    var parts=d.value.split('-');
+    var dt=new Date(parts[0],parts[1]-1,parts[2]);
+    var nice=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    document.getElementById('summary').textContent=n+', you asked for a '+document.getElementById('service').value.toLowerCase()+' on '+nice+' at '+document.getElementById('time').value+'.';
+    document.getElementById('formbox').hidden=true;
+    document.getElementById('done').hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
